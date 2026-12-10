@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "T3 Code AI 编程代理控制平面（HarmonyOS 移植版）"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "T3 Code 工作区"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "T3 Code"
+    }
+  ]
+}

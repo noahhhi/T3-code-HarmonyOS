@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "T3 Code AI coding agent control plane for HarmonyOS"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "T3 Code Workspace"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "T3 Code"
+    }
+  ]
+}
