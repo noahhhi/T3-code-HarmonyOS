@@ -1,0 +1,17 @@
+{
+  "type": "hnp-config",
+  "name": "t3code-server",
+  "version": "0.1.15",
+  "install": {
+    "links": [
+      {
+        "source": "bin/t3code-server",
+        "target": "t3code-server"
+      },
+      {
+        "source": "bin/node",
+        "target": "t3-node"
+      }
+    ]
+  }
+}
