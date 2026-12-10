@@ -67,7 +67,11 @@ else
   echo "==> HarmonyOS Command Line Tools already installed."
 fi
 
-# 3. Configure OHPM public registry
+# 3. Create OpenHarmony API 20 SDK symlink view required by hvigor for runtimeOS="OpenHarmony"
+mkdir -p "$TOOLCHAIN_DIR/ohos-sdk"
+ln -sfn "$TOOLCHAIN_DIR/command-line-tools/sdk/default/openharmony" "$TOOLCHAIN_DIR/ohos-sdk/20"
+
+# 4. Configure OHPM public registry
 source "$SCRIPT_DIR/env.sh"
 echo "==> Configuring OHPM registry..."
 ohpm config set registry https://ohpm.openharmony.cn/ohpm/

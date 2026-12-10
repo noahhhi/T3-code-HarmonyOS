@@ -30,5 +30,7 @@ harmony/signing/debug-certs/
 # Workspace runner logs & scratch
 logs/
 run_project.sh
+.agy_conversation_id
+PLAN_PHASE1_OUTPUT.md
 .DS_Store
 *.log

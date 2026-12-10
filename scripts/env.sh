@@ -9,7 +9,12 @@ export JAVA_HOME="$T3_OHOS_TOOLCHAIN_DIR/jdk-17"
 export HARMONY_CLI_HOME="$T3_OHOS_TOOLCHAIN_DIR/command-line-tools"
 export NODE_HOME="$HARMONY_CLI_HOME/tool/node"
 export DEVECO_SDK_HOME="$HARMONY_CLI_HOME/sdk"
-export OHOS_BASE_SDK_HOME="$DEVECO_SDK_HOME"
+# hvigor's OhLocalComponentLoader for runtimeOS="OpenHarmony" expects $OHOS_BASE_SDK_HOME/<compileSdkVersion>/
+export OHOS_BASE_SDK_HOME="$T3_OHOS_TOOLCHAIN_DIR/ohos-sdk"
+if [ -d "$DEVECO_SDK_HOME/default/openharmony" ] && [ ! -e "$OHOS_BASE_SDK_HOME/20" ]; then
+  mkdir -p "$OHOS_BASE_SDK_HOME"
+  ln -sfn "$DEVECO_SDK_HOME/default/openharmony" "$OHOS_BASE_SDK_HOME/20"
+fi
 export OHOS_NDK_HOME="$DEVECO_SDK_HOME/default/openharmony"
 export HDC_HOME="$DEVECO_SDK_HOME/default/openharmony/toolchains"
 export OHPM_HOME="$HARMONY_CLI_HOME/ohpm"
