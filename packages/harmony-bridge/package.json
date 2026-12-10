@@ -1,0 +1,48 @@
+{
+  "name": "@t3code-harmony/bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency TypeScript JSBridge protocol, URL routing, server profile helpers, and ArkWeb runtime shim for T3 Code on HarmonyOS.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./protocol": {
+      "types": "./dist/protocol.d.ts",
+      "import": "./dist/protocol.js"
+    },
+    "./urlRouting": {
+      "types": "./dist/urlRouting.d.ts",
+      "import": "./dist/urlRouting.js"
+    },
+    "./serverProfiles": {
+      "types": "./dist/serverProfiles.d.ts",
+      "import": "./dist/serverProfiles.js"
+    },
+    "./webShim": {
+      "types": "./dist/webShim.d.ts",
+      "import": "./dist/webShim.js"
+    },
+    "./shim": "./dist/harmony-bridge.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "pnpm run build:tsc && pnpm run build:bundle",
+    "build:tsc": "tsc -p tsconfig.build.json",
+    "build:bundle": "esbuild src/webShimEntry.ts --bundle --format=iife --target=es2020 --platform=browser --outfile=dist/harmony-bridge.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

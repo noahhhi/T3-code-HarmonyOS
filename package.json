@@ -1,0 +1,15 @@
+{
+  "name": "t3code-harmonyos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HarmonyOS / OpenHarmony port of T3 Code",
+  "scripts": {
+    "build:bridge": "pnpm --filter @t3code-harmony/bridge build",
+    "test:bridge": "pnpm --filter @t3code-harmony/bridge test",
+    "typecheck:bridge": "pnpm --filter @t3code-harmony/bridge typecheck",
+    "build:web": "bash scripts/build-web.sh",
+    "build:hap": "bash scripts/build-hap.sh",
+    "verify": "bash scripts/verify-all.sh"
+  }
+}
