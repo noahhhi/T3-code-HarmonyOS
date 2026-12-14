@@ -1,0 +1,50 @@
+name: Sync Upstream T3 Code
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync fork main branch with pingdotgg/t3code
+        uses: actions/github-script@v7
+        with:
+          script: |
+            try {
+              await github.rest.repos.mergeUpstream({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                branch: "main"
+              });
+              core.info("Synced main branch with upstream pingdotgg/t3code.");
+            } catch (err) {
+              core.info(`mergeUpstream note: ${err.message}`);
+            }
+
+      - name: Checkout harmonyos branch with submodule
+        uses: actions/checkout@v4
+        with:
+          ref: harmonyos
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Update upstream/t3code submodule to latest upstream/main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C upstream/t3code fetch origin main
+          git -C upstream/t3code checkout origin/main
+          if ! git diff --quiet upstream/t3code; then
+            REV=$(git -C upstream/t3code rev-parse --short HEAD)
+            git add upstream/t3code
+            git commit -m "chore(upstream): sync pingdotgg/t3code to ${REV}"
+            git push origin HEAD:harmonyos
+          else
+            echo "upstream/t3code is already up to date."
+          fi
